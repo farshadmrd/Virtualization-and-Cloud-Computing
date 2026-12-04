@@ -77,7 +77,6 @@ prometheus.scrape "cadvisor_scraper" {
 }
 
 // pgsql (https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.postgres/)
-// TODO[VCC-019]: Configure Postgres exporter
 prometheus.exporter.postgres "postgres_metrics" {
   // Use Ansible template variables so Alloy has connection info at render time
   data_source_names = ["postgresql://{{ authelia_db_user }}:{{ authelia_db_password }}@postgres:5432/{{ authelia_db }}?sslmode=disable"]
@@ -94,7 +93,6 @@ prometheus.scrape "postgres_scraper" {
 
 
 // redis (https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.redis/)
-// TODO[VCC-021]: Configure Redis exporter
 prometheus.exporter.redis "redis_metrics" {
   redis_addr = "redis:6379"
 }
@@ -174,7 +172,6 @@ prometheus.relabel "traefik_instance" {
 }
 
 // authelia exporter
-// TODO[VCC-022]: Configure Authelia exporter
 discovery.relabel "authelia_targets" {
   targets = discovery.docker.discovery_docker.targets
 
@@ -213,7 +210,6 @@ prometheus.scrape "authelia_metrics" {
 
 
 // forgejo exporter
-// TODO[VCC-023]: Configure Forgejo exporter
 discovery.relabel "forgejo_targets" {
   targets = discovery.docker.discovery_docker.targets
 
@@ -273,4 +269,4 @@ prometheus.remote_write "metrics_service" {
     endpoint {
       url = "http://prometheus:9090/api/v1/write"
     }
-}
+}

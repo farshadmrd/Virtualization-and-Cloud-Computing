@@ -173,7 +173,6 @@ authelia_oidc_clients:
       - "email"
       - "groups"
   # grafana client
-  # TODO [VCC-016b]: Add grafana OIDC client configuration
   - id: "{{ grafana_oidc_client_id }}"
     secret: "{{ grafana_oidc_client_secret }}"
     token_endpoint_auth_method: "client_secret_post"
@@ -253,16 +252,7 @@ alloy_port: 9000
 alloy_scrape_interval: 15s
 alloy_scrape_timeout: 10s
 
-# TODO[VCC-025]: Vault all cleartext secrets/passwords (Done)
-# See above the vaulted solution example for keepalive_auth_pass.
-# use: source /home/vagrant/.venv/bin/activate to activate the ansible virtualenv
-# then: ansible-vault encrypt_string 'supersecret' --name 'variable_name'
-# The agreed password is specified in the project slides
-# (use 'deactivate' to exit the virtualenv)
-
-# TODO[VCC-026-FINAL]: Verify all conditions before delivering the project (Done)
-#   1) Forgejo, Authelia, and Grafana must support multiple replicas and work correctly during scale up/down (Done)
-#   2) No ports should be exposed except those managed by Traefik (Done)
-#   3) No secrets or passwords must be left in plain text in the repository (Done)
-#   4) No named Docker volumes should exist (if they do, something is likely wrong) (done)
-#   5) All group members must be able to explain and modify the project during the oral discussion (Done)
+# Secrets are vaulted. To vault a new value:
+#   source /home/vagrant/.venv/bin/activate
+#   ansible-vault encrypt_string 'supersecret' --name 'variable_name'
+#   deactivate

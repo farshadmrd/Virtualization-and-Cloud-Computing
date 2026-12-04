@@ -1,19 +1,4 @@
 ---
-# TODO[VCC-003]: Implement tasks for NFS server setup
-
-# - name: "Create NFS share directory"
-
-# - name: Install NFS server
-
-# - name: Configure exports
-#   ansible.builtin.template:
-#     src: exports
-#     dest: /etc/exports
-#   notify: Restart NFS server
-
-# - name: Start NFS server
-
-
 # 1) Create NFS share directory
 - name: Create NFS share directory
   ansible.builtin.file:

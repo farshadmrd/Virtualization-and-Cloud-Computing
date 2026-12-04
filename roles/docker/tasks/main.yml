@@ -1,7 +1,6 @@
 ---
 # tasks file for roles/docker
 
-# TODO[VCC-001]: Implement the tasks for Docker installation
 
 - name: Install required packages for Docker repository
   ansible.builtin.apt:

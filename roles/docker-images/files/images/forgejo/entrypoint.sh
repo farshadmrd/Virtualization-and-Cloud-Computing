@@ -4,7 +4,6 @@ set -eu # fail on error
 # Make forgejo trust our TLS certificate
 update-ca-certificates 2>/dev/null || true
 
-# TODO[VCC-008]: Create entrypoint for forgejo. It should support replicated deployments
 # Configuration
 LOCK_FILE="/data/gitea/.forgejo_configured"
 DB_HOST="${FORGEJO_DB_HOST:-postgres}"

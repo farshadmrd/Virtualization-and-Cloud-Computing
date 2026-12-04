@@ -3,7 +3,6 @@ server:
 log:
   level: info
 
-# TODO[VCC-017]: Update Authelia configuration (see comments below)
 
 authentication_backend:
   password_reset:
@@ -68,7 +67,6 @@ notifier:
   filesystem:
     filename: /config/notification.txt
 
-# TODO[VCC-018]: Enable configuration to export metrics to Prometheus (Authelia)
 telemetry:
   metrics:
     enabled: true

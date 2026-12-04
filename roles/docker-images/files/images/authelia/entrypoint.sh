@@ -5,7 +5,6 @@ CONFIG_SRC="/config/configuration.yml"
 CONFIG="/tmp/configuration.yml"
 SECRET_FILE="/run/secrets/jwks_key"
 
-# TODO[VCC-006]: Create entrypoint for authelia. It should support replicated deployments
 
 # Authelia database connection settings
 DB_HOST="postgres"

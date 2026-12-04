@@ -1,7 +1,6 @@
 #!/bin/bash
 set -e
 
-# TODO[VCC-012c]: Create the database and the user for Grafana
 
 # Create the database and the user for Grafana
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL

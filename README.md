@@ -1,11 +1,12 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/szBZZXKD)
-# VCC Project 2025-2026
+# Docker Swarm HA Stack with Ansible
 
-Welcome to the VCC Project 2025-2026 repository.
+An Ansible playbook that provisions a small high-availability Docker Swarm cluster on Vagrant VMs and deploys a self-hosted stack on top of it:
 
-
-Look for `TODO` tags throughout the repository to identify the tasks you need to complete.  
-We recommend using a code editor extension such as **TODO Tree** (VS Code) (<https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree>)  to quickly locate and navigate all TODO entries across the project.
+- **Forgejo** (Git hosting), **Authelia** (SSO / OIDC) and **Grafana** (monitoring), all running as replicated services
+- **Traefik** as reverse proxy with HTTPS, behind a **Keepalived** virtual IP
+- **PostgreSQL** and **Redis** as backing services, **NFS** for shared storage
+- **Prometheus**, **Alloy** and provisioned Grafana dashboards for metrics and logs
+- A local Docker registry for the custom images, and Ansible Vault for secrets
 
 ## Usage
 
@@ -20,15 +21,15 @@ In particular, you may need to modify:
 
 From *your host machine* you can use:
 
-- `vagrant up` to start the VCC virtual machines  
+- `vagrant up` to start the virtual machines  
 
 - `vagrant destroy -f` to remove them  
 
-- `vagrant ssh control` to access the VCC control node  
+- `vagrant ssh control` to access the control node  
 
-- `vagrant ssh node1` to access the first VCC worker node  
+- `vagrant ssh node1` to access the first worker node  
 
-- `vagrant ssh node2` to access the second VCC worker node  
+- `vagrant ssh node2` to access the second worker node  
 
 We recommend creating a snapshot after the initial setup, for example: `vagrant snapshot create <node> clean`.
 This allows you to quickly restore a *clean* state at any time using `vagrant snapshot restore <node> clean` avoiding the need to re-orchestrate the entire environment from scratch.
@@ -48,9 +49,9 @@ From there, you can use the `make` command to perform the following operations:
 
 - `images`: rebuild Docker images and push them to the local registry
 
-- `deploy`: rebuild Docker images and deploy the complete VCC stack
+- `deploy`: rebuild Docker images and deploy the complete stack
 
-- `services`: deploy only the VCC stack (without rebuilding images)
+- `services`: deploy only the stack (without rebuilding images)
 
 - `update`: update configuration files and apply stack changes  
   *(use `docker service update --force vcc_[servicename]` to manually restart a single service)*
@@ -58,7 +59,7 @@ From there, you can use the `make` command to perform the following operations:
 After the orchestration completes, two Docker Swarm stacks are deployed automatically:
 
 - **`registry`** — provides the shared local Docker registry used by all nodes  
-- **`vcc`** — runs the full VCC project stack.
+- **`vcc`** — runs the full application stack.
 
 ## DNS names
 

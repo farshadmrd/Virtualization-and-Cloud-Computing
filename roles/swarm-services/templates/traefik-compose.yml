@@ -21,7 +21,6 @@ services:
       # redirect HTTP to HTTPS
       - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
       - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
-      # TODO[VCC-015]: Enable HTTP to HTTPS redirection
       # logging configuration
       - "--log.level=INFO"
       - "--log.format=console"

@@ -1,6 +1,5 @@
 services:
   db:
-    # TODO[VCC-012]: Configure docker compose for postgres
     image: postgres:16
     environment:
       POSTGRES_USER: {{ db_user }}
@@ -24,7 +23,6 @@ services:
           - postgres
 
   forgejo:
-    # TODO[VCC-013]: Configure docker compose for forgejo
     image: "{{ registry_address }}/forgejo"
     hostname: forgejo
     depends_on:
@@ -87,7 +85,6 @@ services:
       - net
 
   authelia:
-    # TODO[VCC-014]: Configure docker compose for authelia
     image: "{{ registry_address }}/authelia"
     hostname: authelia
     depends_on:
@@ -134,4 +131,4 @@ networks:
 
 secrets:
   jwks_key:
-    file: "{{ data_dir }}/jwks/jwks.key"
+    file: "{{ data_dir }}/jwks/jwks.key"
