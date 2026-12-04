@@ -1,0 +1,30 @@
+
+- [DONE] VCC-001: Implement the tasks for Docker installation
+- [DONE] VCC-002: Implement tasks for NFS client setup. Make sure to use the storage network for NFS mount
+- [DONE] VCC-003: Implement tasks for NFS server setup
+- [DONE] VCC-004: Generate a jwks key for OIDC (RSA 4096 bits)
+- [DONE] VCC-005: Add a new entrypoint for authelia and use it to replace the original
+- [DONE] VCC-006: Create entrypoint for authelia. It should support replicated deployments
+- [DONE] VCC-007: Add a new entrypoint for forgejo and use it to replace the original
+- [DONE] VCC-008: Create entrypoint for forgejo. It should support replicated deployments
+- [DONE] VCC-009: Add a new entrypoint for grafana and use it to replace the original
+- [DONE] VCC-010: Create entrypoint for grafana. It should support replicated deployments
+- [DONE] VCC-011: Configure Forgejo to use postgres
+- [DONE] VCC-012: Configure docker compose for postgres
+- [DONE] VCC-012b: Create the database and the user for Authelia
+- [DONE] VCC-012c: Create the database and the user for Grafana
+- [DONE] VCC-013: Configure docker compose for forgejo
+- [DONE] VCC-014: Configure docker compose for authelia
+- [DONE] VCC-015: Enable HTTP to HTTPS redirection
+- [DONE] VCC-016a: Configure Grafana to use Authelia for authentication
+- [DONE] VCC-016b: Add grafana OIDC client configuration
+- [DONE] VCC-017: Update Authelia configuration (see comments below)
+- [DONE] VCC-018: Enable configuration to export metrics to Prometheus (Authelia)
+- [DONE] VCC-019: Configure Postgres exporter
+- [DONE] VCC-020: Enable configuration to export metrics to Prometheus (Forgejo)
+- [DONE] VCC-021: Configure Redis exporter
+- [DONE] VCC-022: Configure Authelia exporter
+- [DONE] VCC-023: Configure Forgejo exporter
+- [DONE] VCC-024: Create meaningful Grafana dashboards (do NOT import ready-made dashboards)
+- [DONE] VCC-025: Vault all cleartext secrets/passwords
+- [DONE] VCC-026-FINAL: Verify all conditions before delivering the project
